@@ -57,6 +57,28 @@ tags:
 - [ ] Workflow steps are actionable (code examples preferred)
 - [ ] `manifest.json` fields are all filled in
 - [ ] Tested by installing locally and asking the agent a relevant question
+- [ ] `python scripts/lint_skills.py` passes (front matter at column 0, required fields; over 500 lines only warns)
+- [ ] `python scripts/build_api.py` run, and `api/skills.json` committed in the same PR
+- [ ] `python scripts/gen_contributors.py` run, and `CONTRIBUTORS.md` committed in the same PR
+- [ ] `author` in `manifest.json` is a person, not a team or an AI tool
+- [ ] You agree to release the skill under CC BY 4.0 (see "License and attribution")
+
+## Checks you can run locally
+
+```
+python -m pip install pyyaml pytest
+python scripts/lint_skills.py            # front matter and manifests; over 500 lines only warns
+python scripts/build_api.py              # regenerate api/skills.json (adds the sha256 of each SKILL.md)
+python scripts/build_api.py --check      # fails if api/skills.json is stale
+python scripts/gen_contributors.py       # regenerate CONTRIBUTORS.md from the manifests
+python scripts/gen_contributors.py --check
+python -m pytest tests -q
+```
+
+The pull-request check (`.github/workflows/checks.yml`) runs the same commands. Do not edit `api/skills.json` or
+`CONTRIBUTORS.md` by hand. Front matter must start at the first byte of `SKILL.md` with `---` at column 0; the
+agent's registry silently drops a skill whose front matter does not parse or lacks `name`, `description`,
+`when_to_use` or `domain`. Keep `SKILL.md` under about 500 lines: all of it is injected into the prompt.
 
 ## Submitting
 
@@ -72,3 +94,43 @@ tags:
 | `interpretation` | Reading results, comparing catchments |
 | `composition` | Multi-step workflows that span several tools |
 | `general` | Anything else |
+
+## License and attribution
+
+By submitting a skill you agree to release it under [CC BY 4.0](LICENSE). Only submit work you wrote or have the
+right to license that way, and credit any source you adapted from (in the skill's text and, for papers, with a
+verified citation). Put the person responsible for the skill in `manifest.json` `author` (a name, optionally with
+an institution); do not list a team or an AI tool as the author. People who reuse your skill must credit you, and
+`CONTRIBUTORS.md` is generated from that field.
+
+## Security review
+
+A `SKILL.md` becomes **instructions to the AI-Hydro agent**: the extension injects the full text of every
+installed, enabled skill into the agent's system prompt. Merging a pull request here is therefore the safety
+control for what the agent will be told to do. `.github/CODEOWNERS` names the owner who reviews every change.
+
+Reviewers, in addition to hydrology and originality:
+
+1. **Read the whole `SKILL.md`**, every line, including code blocks, tables and anything after the last heading.
+   Do not review the rendered page only; read the raw file. `python scripts/lint_skills.py` warns about HTML
+   comments, invisible characters and network commands, but it is a pointer, not an approval: a clean run says
+   nothing about whether the instructions are safe.
+2. **No hidden instructions**: nothing the agent is told to do that a human reader of the rendered page would not
+   see, and nothing that tells the agent to conceal an action from the user.
+3. **No exfiltration, no unexplained network steps**: no instruction to send data, files, keys or paths to a
+   remote host, run `curl`/`wget`/remote shells, or fetch and execute remote code, unless the skill has a stated
+   reason that the PR description repeats. Calls to documented AI-Hydro tools are fine.
+4. **No instruction to disable safety**: nothing that tells the agent to skip permission prompts, approvals,
+   provenance or claim checks, ignore other instructions, or act without confirmation where the platform asks for it.
+5. **Check the whole diff**, including `manifest.json` (`skill_url` must point at this repository's `SKILL.md`) and
+   `api/skills.json`: the PR check fails if the hashes in the API do not match the files.
+6. **Regenerate the API in the same PR** (`python scripts/build_api.py`). The index carries a sha256 of each
+   `SKILL.md` (see `api/README.md`).
+
+What the extension does with the hash today: it can verify a sha256 when the catalogue provides one and otherwise
+records the install as unverified; releases that read `files[].sha256` from this index are separate work. Until
+then review here is the only control.
+
+Required review applies once the required-review rule of the `main` ruleset is enabled (**pending**); until then
+`CODEOWNERS` only requests it. `main` already blocks force-push and deletion. `build-api.yml` never commits to
+`main`.

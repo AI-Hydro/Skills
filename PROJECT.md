@@ -2,11 +2,11 @@
 
 Community hydrology skill definitions and the generated skills API.
 
-## Current state — 2026-10-02
+## Current state — 2026-11-30
 
-Existing manifest-certification work reviewed for repository synchronization.
-Certification checks metadata completeness, not scientific validity.
-New flood skill frontmatter validates; workflow YAML and embedded Python compile.
+Trust anchor in place (branch feat/trust-anchor, pending merge): verify-only API workflow, per-skill sha256 in
+`api/skills.json`, PR checks, CODEOWNERS (effective once the ruleset review rule is enabled), CC BY 4.0.
+`review.metadata_complete` checks that a manifest is filled in; it says nothing about scientific validity.
 
 Read README.md for usage, ROADMAP.md for remaining checks, and PROGRESS.md for
-verification. Generated API publication remains owned by build-api.yml.
+verification. The generated API is built by scripts/build_api.py; build-api.yml only verifies it on main.

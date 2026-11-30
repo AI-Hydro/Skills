@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these skills, please cite them as below."
+title: "AI-Hydro Skills: community hydrology workflow playbooks for AI agents"
+type: dataset
+license: CC-BY-4.0
+repository-code: "https://github.com/AI-Hydro/Skills"
+url: "https://github.com/AI-Hydro/Skills"
+abstract: >
+  A catalogue of SKILL.md workflow playbooks that guide the AI-Hydro agent through hydrological
+  analyses. Each skill is released under CC BY 4.0; the generated API (api/skills.json) records the
+  sha256 of every SKILL.md so that a client can verify what it downloaded.
+authors:
+  - family-names: Galib
+    given-names: Mohammad
+    affiliation: "Purdue University"
+keywords:
+  - hydrology
+  - agent skills
+  - AI-Hydro
+  - workflows

@@ -1,0 +1,5 @@
+# Every change to this repository needs review by the owner. A SKILL.md is injected verbatim into the
+# AI-Hydro agent's system prompt, so what is merged here is the safety control for the agent's behaviour
+# (CONTRIBUTING "Security review"). This takes effect once the required-review rule of the `main` ruleset
+# is enabled (pending).
+*       @galib9690
