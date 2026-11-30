@@ -69,9 +69,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) to author and submit your own skill.
 
 ## License and attribution
 
-Everything in this repository, the skills, the generated API and the tooling in `scripts/` and `tests/`,
-is released under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) unless a file says
-otherwise. You may share and adapt it, including commercially, **if you give appropriate credit**: name the
+The licence is split, as in AI-Hydro/Modules:
+
+- **Content** (everything under `skills/`, including each `SKILL.md` and its assets, and the documentation) is
+  released under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
+- **Code** (`scripts/`, `tests/` and `.github/workflows/`) is released under the [MIT licence](LICENSE-CODE),
+  copyright 2026 AI-Hydro contributors.
+
+For content you may share and adapt it, including commercially, **if you give appropriate credit**: name the
 author(s) from the skill's `manifest.json` (listed in [CONTRIBUTORS.md](CONTRIBUTORS.md)), link to
 <https://github.com/AI-Hydro/Skills>, link the licence and say whether you changed the material. To cite the
 collection, use [CITATION.cff](CITATION.cff).

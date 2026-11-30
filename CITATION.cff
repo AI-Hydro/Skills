@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these skills, please cite them as below."
 title: "AI-Hydro Skills: community hydrology workflow playbooks for AI agents"
 type: dataset
-license: CC-BY-4.0
+license: CC-BY-4.0   # content (skills/ and docs); code in scripts/, tests/ and workflows is MIT, see LICENSE-CODE
 repository-code: "https://github.com/AI-Hydro/Skills"
 url: "https://github.com/AI-Hydro/Skills"
 abstract: >

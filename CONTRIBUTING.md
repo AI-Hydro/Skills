@@ -61,7 +61,7 @@ tags:
 - [ ] `python scripts/build_api.py` run, and `api/skills.json` committed in the same PR
 - [ ] `python scripts/gen_contributors.py` run, and `CONTRIBUTORS.md` committed in the same PR
 - [ ] `author` in `manifest.json` is a person, not a team or an AI tool
-- [ ] You agree to release the skill under CC BY 4.0 (see "License and attribution")
+- [ ] You agree to release skill content under CC BY 4.0 and any code you add under MIT (see "License and attribution")
 
 ## Checks you can run locally
 
@@ -97,7 +97,7 @@ agent's registry silently drops a skill whose front matter does not parse or lac
 
 ## License and attribution
 
-By submitting a skill you agree to release it under [CC BY 4.0](LICENSE). Only submit work you wrote or have the
+By submitting a skill you agree to release it under [CC BY 4.0](LICENSE). Code you add to `scripts/`, `tests/` or `.github/workflows/` is released under the [MIT licence](LICENSE-CODE). Only submit work you wrote or have the
 right to license that way, and credit any source you adapted from (in the skill's text and, for papers, with a
 verified citation). Put the person responsible for the skill in `manifest.json` `author` (a name, optionally with
 an institution); do not list a team or an AI tool as the author. People who reuse your skill must credit you, and

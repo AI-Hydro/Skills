@@ -59,3 +59,10 @@ def test_workflows_parse_and_checks_runs_every_gate():
     wf = yaml.safe_load((ROOT / ".github/workflows/build-api.yml").read_text(encoding="utf-8"))
     assert wf["permissions"] == {"contents": "read"}
     assert wf["jobs"]["refresh"]["if"] == "github.event_name == 'workflow_dispatch'"
+
+
+def test_code_licence_is_mit_for_ai_hydro_contributors():
+    text = (ROOT / "LICENSE-CODE").read_text(encoding="utf-8")
+    assert text.startswith("MIT License") and "Copyright (c) 2026 AI-Hydro contributors" in text
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "LICENSE-CODE" in readme and "CC BY 4.0" in readme

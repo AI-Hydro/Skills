@@ -2,7 +2,7 @@
 
 ## Unreleased: trust anchor and contribution hardening
 
-- Added `LICENSE` (CC BY 4.0, text from the GitHub licence API) and a licence and attribution section in README and CONTRIBUTING.
+- Added `LICENSE` (CC BY 4.0, for content) and `LICENSE-CODE` (MIT, 2026 AI-Hydro contributors, for `scripts/`, `tests/` and workflows), with licence and attribution sections in README and CONTRIBUTING.
 - `build-api.yml` no longer commits to `main`: it verifies `api/skills.json` (`--check`) on push, and a manual dispatch pushes a `bot/api-refresh-<run id>` branch. The build logic moved from inline workflow Python to `scripts/build_api.py`.
 - `api/skills.json`:
   - added per-skill `files: [{path, sha256}]` and `content_sha256` (same schema as AI-Hydro/Modules);
