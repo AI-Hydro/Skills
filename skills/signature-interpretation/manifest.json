@@ -3,7 +3,7 @@
   "name": "Signature Interpretation",
   "description": "Interpret hydrological signatures (BFI, FDC slope, seasonality, runoff ratio) and build a coherent narrative of catchment behaviour",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "interpretation",
   "category": "analysis",
   "icon": "book",

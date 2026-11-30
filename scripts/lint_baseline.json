@@ -1,0 +1,8 @@
+{
+  "flood-inundation-lead": [
+    "missing manifest.json (the skill is not in api/skills.json)"
+  ],
+  "swatplus-builder": [
+    "missing or empty 'domain'"
+  ]
+}

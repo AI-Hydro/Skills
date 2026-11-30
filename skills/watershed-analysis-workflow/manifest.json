@@ -3,7 +3,7 @@
   "name": "Watershed Analysis Workflow",
   "description": "End-to-end catchment characterisation: delineation, terrain, climate, streamflow signatures, and CAMELS attributes",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "composition",
   "category": "workflow",
   "icon": "map",

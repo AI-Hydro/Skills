@@ -3,7 +3,7 @@
   "name": "MCP Tool Builder",
   "description": "Build new @mcp.tool() functions that extend AI-Hydro — born compliant with tiers, hot/summary injection, argument-repair, self-correcting errors, and session resolution",
   "version": "0.2.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "development",
   "category": "development",
   "icon": "wrench",

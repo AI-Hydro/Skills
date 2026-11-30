@@ -3,7 +3,7 @@
   "name": "Batch Gauge Analysis",
   "description": "Parallelize analysis across multiple USGS gauges using sub-agent delegation",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "composition",
   "category": "orchestration",
   "icon": "layers",

@@ -3,7 +3,7 @@
   "name": "Model Selection Guide",
   "description": "Decision framework for choosing between conceptual (HBV) and neural (LSTM) hydrological models based on data, purpose, and catchment type",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "modelling",
   "category": "decision",
   "icon": "symbol-boolean",

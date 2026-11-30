@@ -3,7 +3,7 @@
   "name": "Baseflow Separation",
   "description": "Separate baseflow from total streamflow using Lyne-Hollick and Eckhardt digital filters; compute BFI and recession constants",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "baseflow",
   "category": "analysis",
   "icon": "symbol-numeric",

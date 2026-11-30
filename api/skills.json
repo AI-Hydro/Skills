@@ -4,7 +4,7 @@
     "name": "Baseflow Separation",
     "description": "Separate baseflow from total streamflow using Lyne-Hollick and Eckhardt digital filters; compute BFI and recession constants",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "baseflow",
     "category": "analysis",
     "icon": "symbol-numeric",
@@ -22,30 +22,34 @@
     "when_to_use": "When the user asks about baseflow, BFI, groundwater contribution, recession analysis, or slow-flow vs quick-flow partitioning",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/baseflow-separation",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/baseflow-separation/SKILL.md",
-    "is_installed": false,
     "is_recommended": true,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516539+00:00",
-    "updated_at": "2026-10-02T07:01:08.516539+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T11:38:54-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/baseflow-separation/SKILL.md",
+        "sha256": "737a031bf9d905b335f15cda6fa152d91dce9cf18c61e981736888c888ddbb9e"
+      }
+    ],
+    "content_sha256": "dd6697cebd3783016ec0dc3dcb7e341b7e683dc30d4ba77a2f21063bbe8807af"
   },
   {
     "id": "batch-gauge-analysis",
     "name": "Batch Gauge Analysis",
     "description": "Parallelize analysis across multiple USGS gauges using sub-agent delegation",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "composition",
     "category": "orchestration",
     "icon": "layers",
@@ -62,30 +66,34 @@
     "when_to_use": "When the user wants to analyze multiple gauges at once or batch-process a list of sites",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/batch-gauge-analysis",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/batch-gauge-analysis/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516599+00:00",
-    "updated_at": "2026-10-02T07:01:08.516599+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T17:09:17-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/batch-gauge-analysis/SKILL.md",
+        "sha256": "35ac23d3d34f52e187a844bd12a9b7492eaf3a2f855f0154542fdde0d09cba71"
+      }
+    ],
+    "content_sha256": "36a990bd79f450a59958ce7e9d64253b18850a3b5fca8f26dc3762c87ffffda5"
   },
   {
     "id": "calibration-diagnostics",
     "name": "Calibration Diagnostics",
     "description": "Diagnose model calibration quality using NSE, KGE, FDC matching, seasonal residuals, and split-sample validation",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "modelling",
     "category": "analysis",
     "icon": "pulse",
@@ -104,30 +112,34 @@
     "when_to_use": "When the user has run a model and wants to evaluate performance, asks if calibration is good, or wants to improve a poorly fitting simulation",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/calibration-diagnostics",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/calibration-diagnostics/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516629+00:00",
-    "updated_at": "2026-10-02T07:01:08.516629+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T11:38:54-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/calibration-diagnostics/SKILL.md",
+        "sha256": "4930494e80d1bf0dbf9226c3dd40d57fa312a2fe408ea902fd80966d635d78df"
+      }
+    ],
+    "content_sha256": "e3522b9a0e380be11f35eaf1a610c9d7ea247bb412fddb47155c11b02fb45bf8"
   },
   {
     "id": "course-authoring",
     "name": "Course Authoring",
     "description": "End-to-end workflow for authoring a multi-module AI-Hydro course: interview the user for audience and goals, propose a module breakdown with an explicit prerequisite graph, scaffold the files via the course_scaffold tool, then author each module's body.",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "teaching",
     "category": "authoring",
     "icon": "book",
@@ -149,30 +161,34 @@
     "when_to_use": "When the user asks to build a course, design a curriculum, author teaching modules, create a learning path, or scaffold educational content for students.",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/course-authoring",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/course-authoring/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516655+00:00",
-    "updated_at": "2026-10-02T07:01:08.516655+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-25T04:37:49-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/course-authoring/SKILL.md",
+        "sha256": "dffbefb9528e937a99c26c2e0e8667a3da3a2660f641cd3ba5707fd2fecd630a"
+      }
+    ],
+    "content_sha256": "6d5efcbe8ff6de7bd2f3e6066c11174ff8ddd1d85baa3d35da7d058738aa54ba"
   },
   {
     "id": "drought-indices-calculation",
     "name": "Drought Indices Calculation",
-    "description": "Compute SPI, SPEI drought indices from forcing data \u2014 identify drought onset, severity, and duration",
+    "description": "Compute SPI, SPEI drought indices from forcing data — identify drought onset, severity, and duration",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "frequency-analysis",
     "category": "analysis",
     "icon": "flame",
@@ -189,30 +205,34 @@
     "when_to_use": "When the user asks about drought indices, SPI, SPEI, water deficit, or dry spell analysis",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/drought-indices-calculation",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/drought-indices-calculation/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516687+00:00",
-    "updated_at": "2026-10-02T07:01:08.516687+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T17:09:17-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/drought-indices-calculation/SKILL.md",
+        "sha256": "a3ce5644fe57b532520093e4674b6c546d24020f03341fdbd29cff32a2a619f6"
+      }
+    ],
+    "content_sha256": "b48a54ad42a5d782a482029b8c92dd387b7963c89134e0f3923e1a959dfa132f"
   },
   {
     "id": "flood-frequency-analysis",
     "name": "Flood Frequency Analysis",
     "description": "Fit flood frequency distributions (GEV, LP3) and compute return-period quantiles from annual maximum series",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "frequency-analysis",
     "category": "analysis",
     "icon": "graph-line",
@@ -231,30 +251,34 @@
     "when_to_use": "When the user asks about return periods, T-year floods, flood frequency, or designing for a specific AEP",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/flood-frequency-analysis",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/flood-frequency-analysis/SKILL.md",
-    "is_installed": false,
     "is_recommended": true,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516718+00:00",
-    "updated_at": "2026-10-02T07:01:08.516718+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T11:38:54-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/flood-frequency-analysis/SKILL.md",
+        "sha256": "8f7e83042cab41454dd04b66927319a85bcaebc2bdc5a2a5edabce6aac169427"
+      }
+    ],
+    "content_sha256": "83af807c6b8c906177d7fa2fb3b95d3a11b80120fb932636672dc94eaea97849"
   },
   {
     "id": "hydro-data-explorer",
     "name": "Hydro Data Explorer",
-    "description": "Build interactive HTML playgrounds for exploring hydrological data \u2014 parameter explorers, gauge dashboards, return-period calculators",
+    "description": "Build interactive HTML playgrounds for exploring hydrological data — parameter explorers, gauge dashboards, return-period calculators",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "interpretation",
     "category": "visualization",
     "icon": "compass",
@@ -273,30 +297,34 @@
     "when_to_use": "When the user asks for an interactive explorer, playground, dashboard, or visual tool for hydrological data",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/hydro-data-explorer",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/hydro-data-explorer/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516751+00:00",
-    "updated_at": "2026-10-02T07:01:08.516751+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T16:49:53-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/hydro-data-explorer/SKILL.md",
+        "sha256": "24fefd734b359150f4a8d528986005c36f8659d59038217475c58666c9c973d1"
+      }
+    ],
+    "content_sha256": "3ae1f16519b0b6d634baf6e9899c7a294e4552a8dd36d5e650c25dc59de79ddb"
   },
   {
     "id": "hydro-mcp-tool-builder",
     "name": "MCP Tool Builder",
-    "description": "Build new @mcp.tool() functions that extend AI-Hydro \u2014 born compliant with tiers, hot/summary injection, argument-repair, self-correcting errors, and session resolution",
+    "description": "Build new @mcp.tool() functions that extend AI-Hydro — born compliant with tiers, hot/summary injection, argument-repair, self-correcting errors, and session resolution",
     "version": "0.2.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "development",
     "category": "development",
     "icon": "wrench",
@@ -316,30 +344,34 @@
     "when_to_use": "When the user wants to add a new MCP tool, wrap a hydrology library, expose a new data source, or extend AI-Hydro's capabilities",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/hydro-mcp-tool-builder",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/hydro-mcp-tool-builder/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516789+00:00",
-    "updated_at": "2026-10-02T07:01:08.516789+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T16:49:53-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/hydro-mcp-tool-builder/SKILL.md",
+        "sha256": "26adbffb1618255e1017b77b109038470344ecc678190dd71edabf214c8f0db6"
+      }
+    ],
+    "content_sha256": "8bbb5c331a5e8f37426827bd192f026283e69e89c26d54f7739bb5cb70f6f761"
   },
   {
     "id": "hydro-skill-creator",
     "name": "Hydro Skill Creator",
-    "description": "Create and improve AI-Hydro workflow skills \u2014 capture analyses as reusable SKILL.md files",
+    "description": "Create and improve AI-Hydro workflow skills — capture analyses as reusable SKILL.md files",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "general",
     "category": "meta",
     "icon": "tools",
@@ -356,30 +388,34 @@
     "when_to_use": "When the user wants to create, capture, or improve a reusable AI-Hydro workflow skill",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/hydro-skill-creator",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/hydro-skill-creator/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516821+00:00",
-    "updated_at": "2026-10-02T07:01:08.516821+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T16:49:53-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/hydro-skill-creator/SKILL.md",
+        "sha256": "59db334575edda736ac0f00ef0278cdf48836fdb5919ff83bf6aa758a1bb13bd"
+      }
+    ],
+    "content_sha256": "9966d1a2afb719ad142957dd155979bd947c10d914ca1b25b5f485bc9d5e653e"
   },
   {
     "id": "hydro-visualization",
     "name": "Hydro Visualization",
-    "description": "Create publication-quality hydrological figures \u2014 hydrographs, FDCs, Budyko plots, calibration diagnostics with AI-Hydro branding",
+    "description": "Create publication-quality hydrological figures — hydrographs, FDCs, Budyko plots, calibration diagnostics with AI-Hydro branding",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "interpretation",
     "category": "visualization",
     "icon": "graph-line",
@@ -398,30 +434,34 @@
     "when_to_use": "When the user asks to plot, chart, visualize, or create figures for hydrological data",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/hydro-visualization",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/hydro-visualization/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516847+00:00",
-    "updated_at": "2026-10-02T07:01:08.516847+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T16:49:53-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/hydro-visualization/SKILL.md",
+        "sha256": "ba0e50b0e844f254125eb7d23b3b434fe82e6061eae9a7fbff1475a9cad174a9"
+      }
+    ],
+    "content_sha256": "61d08d5af4bb0728a538bcf898ba5942591baa9449913f23f5267757ba6bdd40"
   },
   {
     "id": "interactive-module-builder",
     "name": "Interactive Module Builder",
-    "description": "Create production-grade AI-Hydro interactive learning modules \u2014 HTML files with executable Python cells, interactivity primitives (timeline, compare, sim, plot, 3D scene3d), Manim video cells, real AI-Hydro branding (animated logo, dark theme), peer-reviewed citations, full provenance, CC-BY-4.0 license. Auto-opens in AI-Hydro HTML Preview panel.",
+    "description": "Create production-grade AI-Hydro interactive learning modules — HTML files with executable Python cells, interactivity primitives (timeline, compare, sim, plot, 3D scene3d), Manim video cells, real AI-Hydro branding (animated logo, dark theme), peer-reviewed citations, full provenance, CC-BY-4.0 license. Auto-opens in AI-Hydro HTML Preview panel.",
     "version": "0.3.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "general",
     "category": "education",
     "icon": "book",
@@ -440,30 +480,34 @@
     "when_to_use": "When the user wants to create a learning module, tutorial, interactive lesson, or educational content for hydrology",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/interactive-module-builder",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/interactive-module-builder/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516878+00:00",
-    "updated_at": "2026-10-02T07:01:08.516878+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T16:49:53-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/interactive-module-builder/SKILL.md",
+        "sha256": "eca450a842d5cebf6a0ae70a67a2ffb2ac451fa61996a02f06562ce99742c0ec"
+      }
+    ],
+    "content_sha256": "44fe2004b309996c657067fe528e458613a1f604fe4a75a0a4f697c1f940f490"
   },
   {
     "id": "model-selection",
     "name": "Model Selection Guide",
     "description": "Decision framework for choosing between conceptual (HBV) and neural (LSTM) hydrological models based on data, purpose, and catchment type",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "modelling",
     "category": "decision",
     "icon": "symbol-boolean",
@@ -479,15 +523,11 @@
     "when_to_use": "When the user asks which model to use, wants to choose between HBV and LSTM, or is unsure how to start rainfall-runoff modelling",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/model-selection",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/model-selection/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516902+00:00",
-    "updated_at": "2026-10-02T07:01:08.516902+00:00",
-    "certification": {
-      "certified": false,
-      "certified_at": null,
+    "created_at": "2026-05-22T11:38:54-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": false,
       "checks_passed": [
         "description",
         "when_to_use",
@@ -495,15 +535,23 @@
       ],
       "checks_failed": [
         "tools_used: missing or empty list"
-      ]
-    }
+      ],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/model-selection/SKILL.md",
+        "sha256": "65b6117fcf0e73e8fe0948bc95437dcf0c88aea44f99d863e45770b5d99797b8"
+      }
+    ],
+    "content_sha256": "f109fc06aeff40903dc89cb7458fd35438add2d84e1b4405c2998f18dcb26984"
   },
   {
     "id": "signature-interpretation",
     "name": "Signature Interpretation",
     "description": "Interpret hydrological signatures (BFI, FDC slope, seasonality, runoff ratio) and build a coherent narrative of catchment behaviour",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "interpretation",
     "category": "analysis",
     "icon": "book",
@@ -523,30 +571,34 @@
     "when_to_use": "When the user has extracted signatures and wants to understand what they mean, or wants to compare a catchment to regional norms",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/signature-interpretation",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/signature-interpretation/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516925+00:00",
-    "updated_at": "2026-10-02T07:01:08.516925+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T11:38:54-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/signature-interpretation/SKILL.md",
+        "sha256": "115312bbb8db9aec551e0a03fa1352c060fc808e59b9c50ad89830e776e586de"
+      }
+    ],
+    "content_sha256": "8e0aae21801c338e53355ac4acf7a259fa4f574a1c3dc9b26d3a4eb300de3551"
   },
   {
     "id": "snow-hydrology-trends",
     "name": "Snow Hydrology Trends",
-    "description": "Analyze snowpack dynamics \u2014 SWE trends, melt timing, rain-on-snow events from SNOTEL or gridMET",
+    "description": "Analyze snowpack dynamics — SWE trends, melt timing, rain-on-snow events from SNOTEL or gridMET",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "interpretation",
     "category": "analysis",
     "icon": "cloud",
@@ -564,28 +616,32 @@
     "when_to_use": "When the user asks about snowpack, SWE trends, melt timing, or rain-on-snow events",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/snow-hydrology-trends",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/snow-hydrology-trends/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516951+00:00",
-    "updated_at": "2026-10-02T07:01:08.516951+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T17:09:17-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/snow-hydrology-trends/SKILL.md",
+        "sha256": "26f601567e33af76893f95519225afc334421aee79e66db6248c5e5b26db49c2"
+      }
+    ],
+    "content_sha256": "039bca5de92cfbe428390ea130898b3af02e53c282fe169e03fcae8951b867f4"
   },
   {
     "id": "swatplus-builder",
     "name": "SWAT+ Builder",
-    "description": "Build, run, calibrate, and validate SWAT+ hydrological models from a USGS gauge ID \u2014 with locked-benchmark calibration and evidence-backed, claim-governed results",
+    "description": "Build, run, calibrate, and validate SWAT+ hydrological models from a USGS gauge ID — with locked-benchmark calibration and evidence-backed, claim-governed results",
     "version": "0.7.0",
     "author": "Mohammad Galib",
     "domain": "swat+",
@@ -619,30 +675,29 @@
     "when_to_use": "When the user needs to build or calibrate a SWAT+ watershed model from a USGS gauge ID, run simulations, diagnose failures, or validate results with auditable evidence",
     "github_url": "https://github.com/AI-Hydro/swatplus-builder/tree/main/SKILL.md",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/swatplus-builder/main/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.516977+00:00",
-    "updated_at": "2026-10-02T07:01:08.516977+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-06-11T22:28:24-04:00",
+    "updated_at": "2026-06-24T16:13:36-04:00",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [],
+    "content_sha256": null
   },
   {
     "id": "ungauged-basin-transcription",
     "name": "Ungauged Basin Transcription",
     "description": "Estimate streamflow for ungauged sites via regionalization from similar donor basins",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "composition",
     "category": "prediction",
     "icon": "git-merge",
@@ -661,30 +716,34 @@
     "when_to_use": "When the user has an ungauged basin and needs to estimate streamflow from similar donor sites",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/ungauged-basin-transcription",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/ungauged-basin-transcription/SKILL.md",
-    "is_installed": false,
     "is_recommended": false,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.517001+00:00",
-    "updated_at": "2026-10-02T07:01:08.517001+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T17:09:17-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/ungauged-basin-transcription/SKILL.md",
+        "sha256": "27f662ceba4a27c46a4d699a50b3ab2cd2eb4a242e30e7a602374cf95b710f5a"
+      }
+    ],
+    "content_sha256": "1efdc234451822058645d490e0e9da3455b51c3df9b15adbe2508821cae26c16"
   },
   {
     "id": "watershed-analysis-workflow",
     "name": "Watershed Analysis Workflow",
     "description": "End-to-end catchment characterisation: delineation, terrain, climate, streamflow signatures, and CAMELS attributes",
     "version": "0.1.0",
-    "author": "AI-Hydro Team",
+    "author": "Mohammad Galib",
     "domain": "composition",
     "category": "workflow",
     "icon": "map",
@@ -708,22 +767,26 @@
     "when_to_use": "When the user wants a complete watershed analysis, catchment characterisation, or asks to analyse a gauge or watershed from scratch",
     "github_url": "https://github.com/AI-Hydro/Skills/tree/main/skills/watershed-analysis-workflow",
     "skill_url": "https://raw.githubusercontent.com/AI-Hydro/Skills/main/skills/watershed-analysis-workflow/SKILL.md",
-    "is_installed": false,
     "is_recommended": true,
-    "github_stars": 0,
-    "download_count": 0,
-    "created_at": "2026-10-02T07:01:08.517025+00:00",
-    "updated_at": "2026-10-02T07:01:08.517025+00:00",
-    "certification": {
-      "certified": true,
-      "certified_at": "2026-10-02",
+    "created_at": "2026-05-22T11:38:54-04:00",
+    "updated_at": "2026-11-30T23:42:38+05:30",
+    "review": {
+      "metadata_complete": true,
       "checks_passed": [
         "description",
         "when_to_use",
         "tools_used",
         "tags"
       ],
-      "checks_failed": []
-    }
+      "checks_failed": [],
+      "maintainer_review": null
+    },
+    "files": [
+      {
+        "path": "skills/watershed-analysis-workflow/SKILL.md",
+        "sha256": "f33af51e839d3151dc5b31baf9f12d2e974c26faf79b29dccc5786b02c1c9ed8"
+      }
+    ],
+    "content_sha256": "d203aef828d8298a6fcb4a3541180524e29bb8902b517fd8682579a5c7c366c9"
   }
 ]
