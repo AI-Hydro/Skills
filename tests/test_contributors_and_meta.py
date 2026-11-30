@@ -12,12 +12,13 @@ from skills_lib import ROOT
 def test_contributors_check_passes_on_the_tree():
     r = subprocess.run([sys.executable, str(ROOT / "scripts/gen_contributors.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout
-    assert "non-human author" in r.stderr  # the 'AI-Hydro Team' label is reported, not credited
+    assert "organisational label" in r.stderr  # the 'AI-Hydro Team' label is reported, not credited
 
 
 def test_humans_only_are_credited():
     assert gen_contributors.is_human("Mohammad Galib")
-    for name in ("AI-Hydro Team", "AI-Hydro Agent", "Claude", "github-actions[bot]", "ChatGPT", "Codex"):
+    for name in ("AI-Hydro Team", "AI-Hydro Agent", "Claude", "github-actions[bot]", "ChatGPT", "Codex", "GPT-4",
+                 "LLM", "AI assistant", "Copilot", "Gemini", "Agent", "Research Bot", "ai-hydro  agent"):
         assert not gen_contributors.is_human(name), name
     assert gen_contributors.split_authors("A B; C D and E F") == ["A B", "C D", "E F"]
     humans, others = gen_contributors.collect()
@@ -74,3 +75,34 @@ def test_gitattributes_forces_lf_and_deploy_uses_the_pushed_sha():
     assert "ref: ${{ github.sha }}" in wf and "ref: main" not in wf
     for f in ("README.md", "CITATION.cff"):
         assert "does not yet do this" in (ROOT / f).read_text(encoding="utf-8"), f
+
+
+def test_real_people_are_not_flagged():
+    for name in ("Claude Monet", "Maria Bot", "Codex Ng", "Gemini Rossi", "Agent Smith Jr", "Bot Lee Kim",
+                 "Teamer Ali", "Gpt Okoye", "John Agent", "Ana Assistant", "Mohammad Galib"):
+        assert gen_contributors.is_human(name), name
+
+
+def test_human_confirmed_escape_and_org_labels_never_fail(tmp_path, monkeypatch):
+    assert gen_contributors.is_human("Claude", confirmed=True)
+    mans = {"a": {"author": "Claude", "human_confirmed": True}, "b": {"author": "AI-Hydro Team"},
+            "c": {"author": "Maria Bot"}, "d": {"author": "Ada Lovelace; Codex"}}
+    monkeypatch.setattr(gen_contributors, "manifests", lambda: mans)
+    humans, others = gen_contributors.collect()
+    assert set(humans) == {"Claude", "Maria Bot", "Ada Lovelace"}
+    assert set(others) == {"AI-Hydro Team", "Codex"}
+    monkeypatch.setattr(sys, "argv", ["gen_contributors.py"])
+    monkeypatch.setattr(gen_contributors, "OUT", tmp_path / "C.md")
+    assert gen_contributors.main() == 0
+    assert "Not attributed to an individual" in (tmp_path / "C.md").read_text()
+
+
+def test_spec_cases():
+    for ok in ("Claude Monet", "Maria Bot", "Codex Ng"):
+        assert gen_contributors.is_human(ok), ok
+    for bad in ("AI-Hydro Agent", "ChatGPT", "dependabot[bot]"):
+        assert not gen_contributors.is_human(bad), bad
+    for org in ("AI-Hydro Team", "AI-Hydro", "AI-Hydro contributors"):
+        assert not gen_contributors.is_human(org) and org.casefold() in gen_contributors.ORG_NAMES
+    humans, others = gen_contributors.collect()
+    assert "AI-Hydro Team" in others

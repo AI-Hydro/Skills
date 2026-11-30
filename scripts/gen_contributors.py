@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate CONTRIBUTORS.md from the `author` field of skills/*/manifest.json.
 
-Humans only. An author that is an organisational label (for example "AI-Hydro Team") or an AI tool
+Humans only. A manifest may set `human_confirmed: true` when its author is a person the name rules
+would wrongly flag. An author that is an organisational label (for example "AI-Hydro Team") or an AI tool, matched by whole name (never by a word inside a name)
 (for example "Claude", "AI-Hydro Agent") is not credited as a person: it is printed to stderr and listed
 by skill in the "Not attributed to an individual" section, so the gap is visible instead of papered over.
 Authors in one field may be separated by ';', ' and ' or ' & '.
@@ -20,18 +21,35 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from skills_lib import ROOT, manifests  # noqa: E402
 
 OUT = ROOT / "CONTRIBUTORS.md"
-NON_HUMAN_RE = re.compile(
-    r"\b(team|bot|agent|assistant|claude|anthropic|gpt|chatgpt|openai|codex|copilot|gemini|llm|ai-hydro|aihydro)\b|\[bot\]",
-    re.IGNORECASE,
-)
+# Whole-name matches only. A word regex flags real people ("Claude Monet", "Maria Bot", "Codex Ng").
+NON_HUMAN_NAMES = {
+    "ai-hydro agent", "claude", "chatgpt", "copilot", "gemini", "codex", "gpt-4", "llm",
+    "ai assistant",
+}
+# Organisational labels: not a person, not an error. Listed under "Not attributed to an individual".
+ORG_NAMES = {"ai-hydro team", "ai-hydro", "ai-hydro contributors"}
+# Words that are not a personal name; "<these> Agent" / "<these> Bot" is a tool, "Maria Bot" is a person.
+NON_PERSONAL_WORDS = {"ai", "ai-hydro", "aihydro", "hydro", "research", "code", "review", "ci", "auto", "the"}
 
 
 def split_authors(field: str) -> list[str]:
     return [a.strip() for a in re.split(r";|\band\b|&", field or "") if a.strip()]
 
 
-def is_human(name: str) -> bool:
-    return not NON_HUMAN_RE.search(name)
+def is_human(name: str, confirmed: bool = False) -> bool:
+    """False for a listed tool/organisation label, a name ending in '[bot]', or '<no personal name> Agent|Bot'.
+
+    `confirmed` is the manifest's `human_confirmed: true` escape for a person the rules would mis-flag.
+    """
+    if confirmed:
+        return True
+    n = " ".join(name.split()).casefold()
+    if n in NON_HUMAN_NAMES or n in ORG_NAMES or n.endswith("[bot]"):
+        return False
+    words = n.split(" ")
+    if words[-1] in ("agent", "bot") and all(w in NON_PERSONAL_WORDS for w in words[:-1]):
+        return False
+    return True
 
 
 def collect() -> tuple[dict[str, list[str]], dict[str, list[str]]]:
@@ -40,8 +58,9 @@ def collect() -> tuple[dict[str, list[str]], dict[str, list[str]]]:
     others: dict[str, list[str]] = {}
     for sid, man in manifests().items():
         names = split_authors(man.get("author", "")) or ["(no author)"]
+        confirmed = man.get("human_confirmed") is True
         for n in names:
-            (humans if is_human(n) and n != "(no author)" else others).setdefault(n, []).append(sid)
+            (humans if is_human(n, confirmed) and n != "(no author)" else others).setdefault(n, []).append(sid)
     return humans, others
 
 
@@ -84,7 +103,8 @@ def main() -> int:
     a = ap.parse_args()
     humans, others = collect()
     for name, skills in sorted(others.items()):
-        print(f"non-human author, not credited: {name!r} ({len(skills)} skill(s))", file=sys.stderr)
+        kind = "organisational label" if " ".join(name.split()).casefold() in ORG_NAMES else "non-human author"
+        print(f"{kind}, not credited: {name!r} ({len(skills)} skill(s))", file=sys.stderr)
     text = render()
     if a.check:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
