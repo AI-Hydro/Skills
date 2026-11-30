@@ -8,7 +8,7 @@ url: "https://github.com/AI-Hydro/Skills"
 abstract: >
   A catalogue of SKILL.md workflow playbooks that guide the AI-Hydro agent through hydrological
   analyses. Each skill is released under CC BY 4.0; the generated API (api/skills.json) records the
-  sha256 of every SKILL.md so that a client can verify what it downloaded.
+  sha256 of every SKILL.md so that a client can verify what it downloaded (the AI-Hydro extension does not yet do this).
 authors:
   - family-names: Galib
     given-names: Mohammad

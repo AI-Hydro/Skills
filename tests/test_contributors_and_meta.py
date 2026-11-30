@@ -66,3 +66,11 @@ def test_code_licence_is_mit_for_ai_hydro_contributors():
     assert text.startswith("MIT License") and "Copyright (c) 2026 AI-Hydro contributors" in text
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "LICENSE-CODE" in readme and "CC BY 4.0" in readme
+
+
+def test_gitattributes_forces_lf_and_deploy_uses_the_pushed_sha():
+    assert "* text=auto eol=lf" in (ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines()
+    wf = (ROOT / ".github/workflows/build-api.yml").read_text(encoding="utf-8")
+    assert "ref: ${{ github.sha }}" in wf and "ref: main" not in wf
+    for f in ("README.md", "CITATION.cff"):
+        assert "does not yet do this" in (ROOT / f).read_text(encoding="utf-8"), f

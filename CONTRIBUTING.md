@@ -114,7 +114,9 @@ Reviewers, in addition to hydrology and originality:
 1. **Read the whole `SKILL.md`**, every line, including code blocks, tables and anything after the last heading.
    Do not review the rendered page only; read the raw file. `python scripts/lint_skills.py` warns about HTML
    comments, invisible characters and network commands, but it is a pointer, not an approval: a clean run says
-   nothing about whether the instructions are safe.
+   nothing about whether the instructions are safe. It does not catch homoglyphs, instructions written in plain
+   prose or inside code blocks, obfuscated network use (other HTTP libraries, `python -c`, split strings), or remote
+   content a skill tells the agent to fetch, so the human reviewer must read for those.
 2. **No hidden instructions**: nothing the agent is told to do that a human reader of the rendered page would not
    see, and nothing that tells the agent to conceal an action from the user.
 3. **No exfiltration, no unexplained network steps**: no instruction to send data, files, keys or paths to a

@@ -41,7 +41,13 @@ REQUIRED = ("name", "description", "when_to_use", "domain")
 MAX_LINES = 500
 BASELINE = ROOT / "scripts" / "lint_baseline.json"
 
-HIDDEN_RE = re.compile("[​-‏‪-‮⁠-⁤⁦-⁩﻿]")
+# Escapes only: this file must not itself contain invisible characters.
+HIDDEN_RE = re.compile(
+    "[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff"   # zero-width, bidi marks/overrides, word joiner, BOM
+    "\u061c\u00ad\u180e\u034f\u2028\u2029\u3164"                      # Arabic mark, soft hyphen, Mongolian vowel sep., CGJ, line/para sep., Hangul filler
+    "\ufe00-\ufe0f"                                                   # variation selectors
+    "\U000e0000-\U000e007f]"                                          # Unicode tag characters
+)
 COMMENT_RE = re.compile(r"<!--")
 NETWORK_RE = re.compile(r"\b(curl|wget|nc|ncat|scp|ssh)\s|\bbase64\s+(-d|--decode)|\b(requests|httpx)\.(get|post|put)\(|\burlopen\(")
 
