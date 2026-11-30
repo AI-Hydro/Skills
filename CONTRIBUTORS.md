@@ -6,10 +6,8 @@ People credited as the author of a skill. Skills are released under [CC BY 4.0](
 
 ## Authors
 
-- **Mohammad Galib**: `swatplus-builder`
+- **Mohammad Galib**: `baseflow-separation`, `batch-gauge-analysis`, `calibration-diagnostics`, `course-authoring`, `drought-indices-calculation`, `flood-frequency-analysis`, `hydro-data-explorer`, `hydro-mcp-tool-builder`, `hydro-skill-creator`, `hydro-visualization`, `interactive-module-builder`, `model-selection`, `signature-interpretation`, `snow-hydrology-trends`, `swatplus-builder`, `ungauged-basin-transcription`, `watershed-analysis-workflow`
 
 ## Not attributed to an individual
 
-These manifests name an organisation or tool, not a person. Authors are people; set `author` to the human who wrote or takes responsibility for the skill.
-
-- AI-Hydro Team: `baseflow-separation`, `batch-gauge-analysis`, `calibration-diagnostics`, `course-authoring`, `drought-indices-calculation`, `flood-frequency-analysis`, `hydro-data-explorer`, `hydro-mcp-tool-builder`, `hydro-skill-creator`, `hydro-visualization`, `interactive-module-builder`, `model-selection`, `signature-interpretation`, `snow-hydrology-trends`, `ungauged-basin-transcription`, `watershed-analysis-workflow`
+None.

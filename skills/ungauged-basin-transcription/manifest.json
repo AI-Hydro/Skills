@@ -3,7 +3,7 @@
   "name": "Ungauged Basin Transcription",
   "description": "Estimate streamflow for ungauged sites via regionalization from similar donor basins",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "composition",
   "category": "prediction",
   "icon": "git-merge",

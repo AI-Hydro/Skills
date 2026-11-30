@@ -3,7 +3,7 @@
   "name": "Calibration Diagnostics",
   "description": "Diagnose model calibration quality using NSE, KGE, FDC matching, seasonal residuals, and split-sample validation",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "modelling",
   "category": "analysis",
   "icon": "pulse",

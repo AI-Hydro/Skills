@@ -3,7 +3,7 @@
   "name": "Drought Indices Calculation",
   "description": "Compute SPI, SPEI drought indices from forcing data — identify drought onset, severity, and duration",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "frequency-analysis",
   "category": "analysis",
   "icon": "flame",

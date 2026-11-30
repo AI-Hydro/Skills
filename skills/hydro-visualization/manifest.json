@@ -3,7 +3,7 @@
   "name": "Hydro Visualization",
   "description": "Create publication-quality hydrological figures — hydrographs, FDCs, Budyko plots, calibration diagnostics with AI-Hydro branding",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "interpretation",
   "category": "visualization",
   "icon": "graph-line",

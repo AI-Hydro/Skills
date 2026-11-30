@@ -3,7 +3,7 @@
   "name": "Hydro Data Explorer",
   "description": "Build interactive HTML playgrounds for exploring hydrological data — parameter explorers, gauge dashboards, return-period calculators",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "interpretation",
   "category": "visualization",
   "icon": "compass",

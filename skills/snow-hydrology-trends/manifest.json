@@ -3,7 +3,7 @@
   "name": "Snow Hydrology Trends",
   "description": "Analyze snowpack dynamics — SWE trends, melt timing, rain-on-snow events from SNOTEL or gridMET",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "interpretation",
   "category": "analysis",
   "icon": "cloud",

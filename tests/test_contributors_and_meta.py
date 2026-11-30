@@ -12,7 +12,7 @@ from skills_lib import ROOT
 def test_contributors_check_passes_on_the_tree():
     r = subprocess.run([sys.executable, str(ROOT / "scripts/gen_contributors.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout
-    assert "organisational label" in r.stderr  # the 'AI-Hydro Team' label is reported, not credited
+    assert "not credited" not in r.stderr  # every manifest names a person; no label is left uncredited
 
 
 def test_humans_only_are_credited():
@@ -22,7 +22,7 @@ def test_humans_only_are_credited():
         assert not gen_contributors.is_human(name), name
     assert gen_contributors.split_authors("A B; C D and E F") == ["A B", "C D", "E F"]
     humans, others = gen_contributors.collect()
-    assert "AI-Hydro Team" in others and "AI-Hydro Team" not in humans
+    assert "AI-Hydro Team" not in others and "AI-Hydro Team" not in humans
     text = (ROOT / "CONTRIBUTORS.md").read_text(encoding="utf-8")
     credited = text.split("## Not attributed")[0]
     assert "AI-Hydro Team" not in credited and "Mohammad Galib" in credited
@@ -104,5 +104,15 @@ def test_spec_cases():
         assert not gen_contributors.is_human(bad), bad
     for org in ("AI-Hydro Team", "AI-Hydro", "AI-Hydro contributors"):
         assert not gen_contributors.is_human(org) and org.casefold() in gen_contributors.ORG_NAMES
-    humans, others = gen_contributors.collect()
-    assert "AI-Hydro Team" in others
+
+
+def test_the_first_party_skills_are_credited_to_their_author():
+    """Owner decision 2026-11-30: the skills that named "AI-Hydro Team" are credited to the person who wrote them.
+    `author` is a plain string in this schema (no handle or affiliation field); CITATION.cff carries the affiliation."""
+    authors = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))["author"] for p in (ROOT / "skills").glob("*/manifest.json")}
+    assert len(authors) >= 17 and "AI-Hydro Team" not in authors.values()
+    assert all(isinstance(a, str) and gen_contributors.split_authors(a) for a in authors.values())
+    humans, _ = gen_contributors.collect()
+    assert len(humans["Mohammad Galib"]) >= 17
+    api = {e["id"]: e["author"] for e in json.loads((ROOT / "api/skills.json").read_text(encoding="utf-8"))}
+    assert api == authors

@@ -3,7 +3,7 @@
   "name": "Flood Frequency Analysis",
   "description": "Fit flood frequency distributions (GEV, LP3) and compute return-period quantiles from annual maximum series",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "frequency-analysis",
   "category": "analysis",
   "icon": "graph-line",

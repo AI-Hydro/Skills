@@ -12,3 +12,4 @@
 - Added `checks.yml` (pull requests): SKILL.md and manifest lint (`scripts/lint_skills.py`), `build_api.py --check`, `gen_contributors.py --check` and the tests. A SKILL.md over 500 lines warns only.
 - Added `.github/CODEOWNERS`, the CONTRIBUTING "Security review" section, `CITATION.cff` and a generated `CONTRIBUTORS.md`.
 - No skill content changed.
+- Authorship (owner request, 2026-11-30): the 16 manifests that named "AI-Hydro Team" now name their author, "Mohammad Galib", the same string `swatplus-builder` already used. `author` is a plain string in this schema; no handle or affiliation field was added (the affiliation is in `CITATION.cff`). `api/skills.json` and `CONTRIBUTORS.md` regenerated; no `SKILL.md` changed (no front matter carries an author), so every sha256 is unchanged.

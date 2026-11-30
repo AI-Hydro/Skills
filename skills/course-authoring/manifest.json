@@ -3,7 +3,7 @@
   "name": "Course Authoring",
   "description": "End-to-end workflow for authoring a multi-module AI-Hydro course: interview the user for audience and goals, propose a module breakdown with an explicit prerequisite graph, scaffold the files via the course_scaffold tool, then author each module's body.",
   "version": "0.1.0",
-  "author": "AI-Hydro Team",
+  "author": "Mohammad Galib",
   "domain": "teaching",
   "category": "authoring",
   "icon": "book",
